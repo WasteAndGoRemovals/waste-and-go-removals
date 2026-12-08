@@ -517,7 +517,7 @@
       .foot-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center}
       .foot-nav a{color:#e9d48a;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border:1px solid rgba(233,212,138,.35);border-radius:999px;transition:background .18s ease,border-color .18s ease}
       .foot-nav a:hover{background:rgba(255,255,255,.08);border-color:rgba(233,212,138,.7);text-decoration:none}
-      .foot-meta{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:.94rem;color:#a9bdaa;display:flex;flex-wrap:wrap;gap:6px 26px}
+      .foot-meta{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:.94rem;color:#a9bdaa;display:flex;flex-wrap:wrap;gap:6px 26px}
 
       /* ---------- Trust points ---------- */
       .trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
@@ -1849,6 +1849,23 @@
       }
       wireCalculator({ total: "d-total", ref: "d-ref", outTotal: "out-total", outPct: "out-pct", outDeposit: "out-deposit", outBalance: "out-balance", btn: "depositBtn" });
       wireCalculator({ total: "qd-total", ref: "qd-ref", outTotal: "qout-total", outPct: "qout-pct", outDeposit: "qout-deposit", outBalance: "qout-balance", btn: "qDepositBtn" });
+
+      /* ---------- Visitor counting (private, not displayed) ----------
+         Each page load records one visit with the free Abacus counter
+         service (a CountAPI successor, no account or cookies needed).
+         The count is deliberately NOT shown anywhere on the page —
+         visitors cannot see it. It is kept only so the business can
+         check the total privately. If Abacus is unreachable, it tries
+         CounterAPI as a fallback; failures are silent. Counting started
+         8 Dec 2026. */
+      (function(){
+        if (!window.fetch) return;
+        fetch("https://abacus.jasoncameron.dev/hit/waste-and-go-removals/website-visits", { cache: "no-store" })
+          .catch(function(){
+            return fetch("https://api.counterapi.dev/v1/waste-and-go-removals/visits/up", { cache: "no-store" });
+          })
+          .catch(function(){ /* counting is background-only; never show an error */ });
+      })();
     </script>
   </body>
 </html>
